@@ -6,6 +6,7 @@
 <title>雷曼｜AI 應用落地培訓與諮詢</title>
 <meta name="description" content="從真實的工作卡點出發，建立能交接、能驗收、能持續改善的 AI 工作流程。">
 <link rel="stylesheet" href="site.css">
+<script defer src="analytics.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">跳到主要內容</a>
@@ -23,7 +24,7 @@
 <div><div class="kicker">AI 應用落地培訓與諮詢</div>
 <h1>把一直卡住的工作，<span>變成跑得動的流程。</span></h1>
 <p>從一件你每週都在重做的工作開始。找出真正卡點，整理 AI 與團隊需要的資料，做出一條能交接、能驗收、下次還能再跑的流程。</p>
-<div class="actions"><a class="button primary" href="overview.html">查看方法與體系</a><a class="button ghost" href="#start">找出我的起點</a></div>
+<div class="actions"><a class="button primary" href="overview.html">查看方法與體系</a><a class="button ghost" href="#start" data-analytics-event="workflow_intake_open">找出我的起點</a></div>
 <a class="hero-profile-link" href="#why-lex">為什麼選雷曼</a>
 </div>
 <figure class="flow"><figcaption class="kicker">企業情境示例 · 報價後跟進</figcaption>
@@ -35,9 +36,9 @@
 <section class="section" id="problems"><div class="wrap">
 <div class="heading"><h2>你現在卡在哪一段？</h2><p class="soft">選一個最近真的發生過的情境。每個入口都對應一項可驗收的成果，讓你查得出跟進是否漏掉、發布用的是哪個版本、AI 的說法來自哪份資料。</p></div>
 <div class="grid3">
-<article class="card"><div class="kicker">企業主與小團隊</div><h3>「報完價，這筆客戶就沒人跟了。」</h3><p>詢單散在聊天裡，誰要回、什麼時候回，全靠各自記得。</p><p class="result"><strong>可帶走</strong>　一條有負責人、跟進期限與覆核規則的流程。</p><a href="#start" data-scenario="team">整理一個客戶跟進問題</a></article>
-<article class="card"><div class="kicker">創作者與一人公司</div><h3>「每次發布，都在重找版本和素材。」</h3><p>封面、文案與定稿散在不同工具，發完又得重新追進度。</p><p class="result"><strong>可帶走</strong>　一個可追溯的交付包，以及定稿到單渠道發布的做法。</p><a href="#start" data-scenario="creator">整理一個內容發布問題</a></article>
-<article class="card"><div class="kicker">顧問與知識工作者</div><h3>「每次打開 AI，都要重講一次背景。」</h3><p>筆記、案例與決策理由找不到，產出難以核對，也難交給別人。</p><p class="result"><strong>可帶走</strong>　一套可檢索的第二大腦，以及能引用來源、留下結果的 AI 任務。</p><a href="#start" data-scenario="knowledge">整理一個知識複用問題</a></article>
+<article class="card"><div class="kicker">企業主與小團隊</div><h3>「報完價，這筆客戶就沒人跟了。」</h3><p>詢單散在聊天裡，誰要回、什麼時候回，全靠各自記得。</p><p class="result"><strong>可帶走</strong>　一條有負責人、跟進期限與覆核規則的流程。</p><a href="#start" data-analytics-event="workflow_intake_open" data-scenario="team">整理一個客戶跟進問題</a></article>
+<article class="card"><div class="kicker">創作者與一人公司</div><h3>「每次發布，都在重找版本和素材。」</h3><p>封面、文案與定稿散在不同工具，發完又得重新追進度。</p><p class="result"><strong>可帶走</strong>　一個可追溯的交付包，以及定稿到單渠道發布的做法。</p><a href="#start" data-analytics-event="workflow_intake_open" data-scenario="creator">整理一個內容發布問題</a></article>
+<article class="card"><div class="kicker">顧問與知識工作者</div><h3>「每次打開 AI，都要重講一次背景。」</h3><p>筆記、案例與決策理由找不到，產出難以核對，也難交給別人。</p><p class="result"><strong>可帶走</strong>　一套可檢索的第二大腦，以及能引用來源、留下結果的 AI 任務。</p><a href="#start" data-analytics-event="workflow_intake_open" data-scenario="knowledge">整理一個知識複用問題</a></article>
 </div></div></section>
 <section class="section method" id="system"><div class="wrap">
 <div class="heading"><div class="kicker">AI-Native Business OS · 方法框架</div><h2>一條流程跑起來，靠哪些能力？</h2><p>從業務問題倒推需要的知識、人機分工與實作，再用結果判斷下一輪該改哪裡。</p></div>
@@ -141,6 +142,7 @@ form.addEventListener('submit', (event) => {
     '改善條件：' + goal.value.trim()
   ].join('\n');
   preview.hidden = false;
+  window.trackLexWorkflowEvent?.('workflow_brief_generated', scenario.value);
   status.textContent = '簡報已產生，可以下載。';
   brief.focus();
 });
@@ -150,6 +152,7 @@ form.querySelector('#download').addEventListener('click', () => {
   link.href = url;
   link.download = 'ai-workflow-brief.txt';
   link.click();
+  window.trackLexWorkflowEvent?.('workflow_brief_download_click', scenario.value);
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 </script>
