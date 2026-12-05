@@ -3,7 +3,7 @@
 
   // Use tracking IDs assigned to this site. An empty ID disables that route.
   const gtmId = '';
-  const baiduId = '';
+  const baiduId = 'a2f0edaab2c0a4d0c62959010692a401';
   const gtmEnabled = /^GTM-[A-Z0-9]+$/.test(gtmId);
   const baiduEnabled = /^[a-f0-9]{32}$/i.test(baiduId);
   const productionOrigins = new Set([
