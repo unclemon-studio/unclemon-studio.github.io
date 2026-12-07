@@ -159,3 +159,14 @@ thead th{background:var(--tint);color:var(--ink)}tbody th{color:var(--ink);width
 .channel-qr a { display: block; width: min(100%, 280px); }
 .channel-qr img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
 .channel-qr figcaption { margin-top: 8px; color: var(--muted); font-size: .9rem; }
+
+.top .wrap { position: relative; }
+.language-switch { display: flex; flex: 0 0 auto; gap: 4px; }
+.language-switch a { padding: 5px 8px; color: var(--night-text); border: 1px solid transparent; border-radius: 6px; font-size: .84rem; text-decoration: none; }
+.language-switch a[aria-current="true"] { color: var(--paper); border-color: var(--night-edge); background: var(--night-raised); }
+.language-switch a:hover, .language-switch a:focus-visible { color: var(--accent-light); }
+@media (max-width:790px) {
+  .top .wrap { align-items: flex-start; flex-direction: column; gap: 10px; padding: 13px 0; }
+  .top .brand { max-width: calc(100% - 82px); white-space: normal; }
+  .language-switch { position: absolute; top: 13px; right: 0; }
+}

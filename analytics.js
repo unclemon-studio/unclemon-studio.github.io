@@ -35,7 +35,7 @@
     if (!eventNames.has(name) || route === 'off') return;
     const event = {
       event: name,
-      site_language: 'zh-Hant',
+      site_language: document.documentElement.lang,
       workflow_scenario: scenarios.has(scenario) ? scenario : null,
     };
 
